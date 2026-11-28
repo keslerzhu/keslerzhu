@@ -99,10 +99,9 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
   <path id="e-ml-browser" class="edge map" d="M1080 148 H1138" marker-end="url(#arrMap)"/>
   <path id="e-mcp-agent" class="edge mcp" d="M690 148 H652" marker-end="url(#arrMcp)"/>
   <path id="e-iot-kafka" class="edge op" d="M1520 185 V565" marker-end="url(#arrOp)"/>
-  <path id="e-kafka-mp" class="edge op" d="M1455 602 H1417" marker-end="url(#arrOp)"/>
-  <path id="e-mp-ws" class="edge op" d="M1285 602 H1247" marker-end="url(#arrOp)"/>
-  <path id="e-mp-db" class="edge op" d="M1300 640 V700 H630 V885" marker-end="url(#arrOp)"/>
-  <path id="e-ws-ml" class="edge op" d="M1180 565 V225 H1045 V185" marker-end="url(#arrOp)"/>
+  <path id="e-kafka-fastify" class="edge op" d="M1455 602 H1247" marker-end="url(#arrOp)"/>
+  <path id="e-fastify-db" class="edge op" d="M1200 640 V700 H630 V885" marker-end="url(#arrOp)"/>
+  <path id="e-fastify-nginx" class="edge op" d="M1180 565 V360 H1087" marker-end="url(#arrOp)"/>
   <path id="e-db-spark" class="edge ana" d="M360 920 H280 V1285" marker-end="url(#arrAna)"/>
   <path id="e-spark-ice" class="edge future" d="M327 1320 H358" marker-end="url(#arrFuture)"/>
   <path id="e-ice-pq" class="edge future" d="M532 1320 H1088" marker-end="url(#arrFuture)"/>
@@ -128,7 +127,7 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
   <path id="e-tika-spark" class="edge ana" d="M790 1240 H717 V1160 H310 V1285" marker-end="url(#arrAna)"/>
   <text class="edge-label" x="862" y="667">map &amp; spatial data</text>
   <text class="edge-label" x="760" y="468">geocoding / routing tools</text>
-  <text class="edge-label" x="1190" y="500">live positions</text>
+  <text class="edge-label" x="1190" y="500">live events</text>
   <text class="edge-label" x="1528" y="490">GPS / vehicle events</text>
  </g>
  <g class="node source" id="n-erp"><rect x="45" y="110" width="100" height="75"/><text class="title" x="95" y="143" text-anchor="middle">ERP</text><text class="sub" x="95" y="164" text-anchor="middle">business data</text></g>
@@ -144,8 +143,7 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
  <g class="node op" id="n-nominatim"><rect x="605" y="565" width="130" height="75"/><text class="title" x="670" y="598" text-anchor="middle">Nominatim</text><text class="sub" x="670" y="619" text-anchor="middle">geocoding</text></g>
  <g class="node op" id="n-valhalla"><rect x="775" y="565" width="130" height="75"/><text class="title" x="840" y="598" text-anchor="middle">Valhalla</text><text class="sub" x="840" y="619" text-anchor="middle">routing engine</text></g>
  <g class="node op" id="n-martin"><rect x="945" y="565" width="130" height="75"/><text class="title" x="1010" y="598" text-anchor="middle">Martin</text><text class="sub" x="1010" y="619" text-anchor="middle">vector tile server</text></g>
- <g class="node op" id="n-ws"><rect x="1115" y="565" width="130" height="75"/><text class="title" x="1180" y="598" text-anchor="middle">WebSocket</text><text class="sub" x="1180" y="619" text-anchor="middle">live updates</text></g>
- <g class="node op" id="n-mp"><rect x="1285" y="565" width="130" height="75"/><text class="title" x="1350" y="598" text-anchor="middle">Flink</text><text class="sub" x="1350" y="619" text-anchor="middle">stream processing</text></g>
+ <g class="node op" id="n-fastify"><rect x="1115" y="565" width="130" height="75"/><text class="title" x="1180" y="598" text-anchor="middle">Fastify</text><text class="sub" x="1180" y="619" text-anchor="middle">API server</text></g>
  <g class="node op" id="n-kafka"><rect x="1455" y="565" width="130" height="75"/><text class="title" x="1520" y="598" text-anchor="middle">Kafka</text><text class="sub" x="1520" y="619" text-anchor="middle">event streaming</text></g>
  <g class="node op" id="n-db"><rect x="360" y="885" width="300" height="70"/><text class="title" x="510" y="916" text-anchor="middle">PostgreSQL / PostGIS</text><text class="sub" x="510" y="937" text-anchor="middle">spatial database</text></g>
  <g class="node future" id="n-spark"><rect x="155" y="1285" width="170" height="70"/><text class="title" x="240" y="1316" text-anchor="middle">Spark</text><text class="sub" x="240" y="1337" text-anchor="middle">distributed processing</text></g>
@@ -176,7 +174,7 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
 <section class="cards">
  <article class="card"><h2 style="color:#bcd6f5">Interactive <span class="tag ui">LAYER 1</span></h2><p>WebBrowser, MapLibre, AI Agent, MCP Server, IoT, QGIS, ERP and CRM. People reach the map through the browser; the AI Agent reaches GIS, catalog and SQL tools through the MCP Server; QGIS works on the spatial database; IoT devices originate the live event stream.</p></article>
  <article class="card"><h2 style="color:#ffb3c0">Security <span class="tag" style="color:#ffc2cd;background:#40202a">LAYER 2</span></h2><p>Keycloak, Apache Ranger, NGINX and PKI/CA. NGINX sits between the map services and MapLibre; the rules specify no data flows for Keycloak, Apache Ranger or PKI/CA, so they appear without arrows.</p></article>
- <article class="card"><h2 style="color:var(--op)">Business logic <span class="tag live">LAYER 3</span></h2><p>Martin, Nominatim, Valhalla and GeoServer serve tiles, geocoding, routing and OGC services. Kafka, Flink and WebSocket carry live events to the map and to storage. Airflow brings ERP and CRM data into Spark.</p></article>
+ <article class="card"><h2 style="color:var(--op)">Business logic <span class="tag live">LAYER 3</span></h2><p>Martin, Nominatim, Valhalla and GeoServer serve tiles, geocoding, routing and OGC services. Kafka and Fastify carry live events to NGINX and to storage. Airflow brings ERP and CRM data into Spark.</p></article>
  <article class="card"><h2 style="color:var(--ana)">Data lakehouse <span class="tag build">LAYER 4</span></h2><p>Four columns: Analytical engine (Spark, Trino), Structured data (PostgreSQL/PostGIS, Iceberg), Extract &amp; Transform (Computer Vision, OCR, Apache Tika, osm2pgsql) and Filesystem / Object storage (Images, Videos, Parquet, Microsoft Office, OpenStreetMap, PDF).</p></article>
  <article class="card" style="grid-column:1/-1"><h2 style="color:var(--gov)">Data governance <span class="tag gov">LAYER 5</span></h2><p>OpenMetadata collects metadata from PostgreSQL/PostGIS, Trino and Kafka, and feeds MySQL and Elasticsearch. It also serves the MCP Server.</p></article>
 </section>
@@ -186,8 +184,8 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
  <li>Nominatim, Valhalla, OpenMetadata, Trino → MCP Server</li>
  <li>QGIS → PostgreSQL/PostGIS → GeoServer → MapLibre → WebBrowser</li>
  <li>MCP Server → AI Agent</li>
- <li>IoT → Kafka → Flink → WebSocket, PostgreSQL/PostGIS</li>
- <li>WebSocket → MapLibre</li>
+ <li>IoT → Kafka → Fastify → PostgreSQL/PostGIS</li>
+ <li>Fastify → NGINX</li>
  <li>PostgreSQL/PostGIS → Spark → Iceberg → Parquet</li>
  <li>OpenStreetMap → osm2pgsql → PostgreSQL/PostGIS → OpenMetadata</li>
  <li>Kafka → OpenMetadata</li>
@@ -204,7 +202,7 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
 <script>
 (()=>{
  const NS="http://www.w3.org/2000/svg",layer=document.getElementById("particles");
- const paths=[["e-osm-nom","map"],["e-osm-val","map"],["e-osm-martin","map"],["e-db-nom","map"],["e-db-val","map"],["e-db-martin","map"],["e-nom-nginx","map"],["e-val-nginx","map"],["e-martin-nginx","map"],["e-nom-mcp","mcp"],["e-val-mcp","mcp"],["e-qgis-db","map"],["e-db-geo","map"],["e-nginx-ml","map"],["e-geo-ml","map"],["e-ml-browser","map"],["e-mcp-agent","mcp"],["e-iot-kafka","op"],["e-kafka-mp","op"],["e-mp-ws","op"],["e-mp-db","op"],["e-ws-ml","op"],["e-db-spark","ana"],["e-spark-ice","future"],["e-ice-pq","future"],["e-osm-o2p","ana"],["e-o2p-db","ana"],["e-db-om","gov"],["e-kafka-om","gov"],["e-om-mcp","mcp"],["e-trino-mcp","mcp"],["e-ice-trino","ana"],["e-trino-om","gov"],["e-om-mysql","gov"],["e-om-es","gov"],["e-img-cv","ana"],["e-vid-cv","ana"],["e-cv-spark","ana"],["e-pdf-ocr","ana"],["e-ocr-spark","ana"],["e-office-tika","ana"],["e-erp-airflow","ana"],["e-crm-airflow","ana"],["e-airflow-spark","ana"],["e-tika-spark","ana"]];
+ const paths=[["e-osm-nom","map"],["e-osm-val","map"],["e-osm-martin","map"],["e-db-nom","map"],["e-db-val","map"],["e-db-martin","map"],["e-nom-nginx","map"],["e-val-nginx","map"],["e-martin-nginx","map"],["e-nom-mcp","mcp"],["e-val-mcp","mcp"],["e-qgis-db","map"],["e-db-geo","map"],["e-nginx-ml","map"],["e-geo-ml","map"],["e-ml-browser","map"],["e-mcp-agent","mcp"],["e-iot-kafka","op"],["e-kafka-fastify","op"],["e-fastify-db","op"],["e-fastify-nginx","op"],["e-db-spark","ana"],["e-spark-ice","future"],["e-ice-pq","future"],["e-osm-o2p","ana"],["e-o2p-db","ana"],["e-db-om","gov"],["e-kafka-om","gov"],["e-om-mcp","mcp"],["e-trino-mcp","mcp"],["e-ice-trino","ana"],["e-trino-om","gov"],["e-om-mysql","gov"],["e-om-es","gov"],["e-img-cv","ana"],["e-vid-cv","ana"],["e-cv-spark","ana"],["e-pdf-ocr","ana"],["e-ocr-spark","ana"],["e-office-tika","ana"],["e-erp-airflow","ana"],["e-crm-airflow","ana"],["e-airflow-spark","ana"],["e-tika-spark","ana"]];
  const group={map:"map",op:"op",mcp:"mcp",ana:"ana",future:"ana",gov:"gov"};
  const state={map:true,op:true,mcp:true,ana:true,gov:true},items=[];
  paths.forEach(([id,type])=>{const p=document.getElementById(id),len=p.getTotalLength(),n=Math.max(1,Math.round(len/260));for(let i=0;i<n;i++){const c=document.createElementNS(NS,"circle");c.setAttribute("r","4");c.setAttribute("class","particle "+type);layer.appendChild(c);items.push({el:c,path:p,len,type,g:group[type],offset:i/n});}});

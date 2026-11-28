@@ -6,7 +6,7 @@ I use [ ] to denote components, use -> to denote data flow.
 There are 5 layers, from top to bottom they are:
 1. Interactive: contains [WebBrowser], [MapLibre], [AI Agent], [MCP Server], [IoT], [QGIS], [ERP], [CRM]
 2. Security: contains [Keycloak], [Apache Ranger], [NGINX], [PKI/CA]
-3. Business logics: contains [Martin], [Nominatim], [Valhalla], [Kafka], [Flink], [WebSocket], [GeoServer], [Airflow]
+3. Business logics: contains [Martin], [Nominatim], [Valhalla], [Kafka], [Fastify], [GeoServer], [Airflow]
 4. Data Lakehouse: contains 3 columns
       Analytical engine: contains [Spark], [Trino]
       Structured data: contains [PostgreSQL/PostGIS], [Iceberg]
@@ -21,8 +21,8 @@ The connections are blow, you draw connections ONLY according to this:
 2. [Nominatim], [Valhalla], [OpenMetadata], [Trino] -> [MCP Server]
 3. [QGIS] -> [PostgreSQL/PostGIS] -> [GeoServer] -> [MapLibre] -> [WebBrowser]
 4. [MCP Server] -> [AI Agent]
-5. [IoT] -> [Kafka] -> [Flink] -> [WebSocket], [PostgreSQL/PostGIS]
-6. [WebSocket] -> [MapLibre]
+5. [IoT] -> [Kafka] -> [Fastify] -> [PostgreSQL/PostGIS]
+6. [Fastify] -> [NGINX]
 7. [PostgreSQL/PostGIS] -> [Spark] -> [Iceberg] ->[Parquet]
 8. [OpenStreetMap] -> [osm2pgsql] -> [PostgreSQL/PostGIS] -> [OpenMetadata]
 9. [Kafka] -> [OpenMetadata]
