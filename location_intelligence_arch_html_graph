@@ -7,11 +7,11 @@ There are 5 layers, from top to bottom they are:
 1. Interactive: contains [WebBrowser], [MapLibre], [AI Agent], [MCP Server], [IoT], [QGIS], [ERP], [CRM]
 2. Security: contains [Keycloak], [Apache Ranger], [NGINX], [PKI/CA]
 3. Business logics: contains [Martin], [Nominatim], [Valhalla], [Kafka], [Fastify], [GeoServer], [Airflow]
-4. Data Lakehouse: contains 3 columns
+4. Data Lakehouse: contains these columns
       Analytical engine: contains [Spark], [Trino]
       Structured data: contains [PostgreSQL/PostGIS], [Iceberg]
       Extract & Transform: contains [Computer Vision], [OCR], [Apache Tika], [osm2pgsql]
-      Filesystem / Object storage: contains [Images], [Videos], [Parquet], [Microsoft Office], [OpenStreetMap], [PDF]
+      Filesystem / Object storage: contains [MinIO], [Images], [Videos], [Parquet], [Microsoft Office], [OpenStreetMap], [PDF]
 5. Data Governance: contains [OpenMetadata], [MySQL], [Elasticsearch]
 Draw a line between layers.
 
@@ -25,7 +25,7 @@ The connections are blow, you draw connections ONLY according to this:
 6. [Fastify] -> [NGINX]
 7. [PostgreSQL/PostGIS] -> [Spark] -> [Iceberg] ->[Parquet]
 8. [OpenStreetMap] -> [osm2pgsql] -> [PostgreSQL/PostGIS] -> [OpenMetadata]
-9. [Kafka] -> [OpenMetadata]
+9. [MinIO] -> [Kafka] -> [OpenMetadata]
 10. [Iceberg] -> [Trino] -> [OpenMetadata]
 11. [OpenMetadata] -> [Elasticsearch], [MySQL]
 12. [Images], [Videos] -> [Computer Vision] -> [Spark]
