@@ -10,7 +10,7 @@ There are 5 layers, from top to bottom they are:
 4. Data Lakehouse: contains these columns
       Analytical engine: contains [Spark], [Trino]
       Structured data: contains [PostgreSQL/PostGIS], [Iceberg]
-      Extract & Transform: contains [Computer Vision], [OCR], [Apache Tika], [osm2pgsql]
+      Extract & Transform: contains [ExifTool/FFprobe], [Computer Vision], [OCR], [Apache Tika], [osm2pgsql]
       Filesystem / Object storage: contains [MinIO], [Images], [Videos], [Parquet], [Microsoft Office], [OpenStreetMap], [PDF]
 5. Data Governance: contains [OpenMetadata], [MySQL], [Elasticsearch]
 Draw a line between layers.
@@ -32,3 +32,4 @@ The connections are blow, you draw connections ONLY according to this:
 13. [PDF] -> [OCR] -> [Spark]
 14. [Microsoft Office] -> [Apache Tika] -> [Spark]
 15. [ERP], [CRM] -> [Airflow] -> [Spark]
+16. [Images], [Videos] -> [ExifTool/FFprobe] -> [PostgreSQL/PostGIS]

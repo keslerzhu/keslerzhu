@@ -1,0 +1,133 @@
+======================
+
+Do you remember previously told you that HR asked me to prepare examples focusing these area?
+
+Focus areas
+- Deliver Results + Ownership: Prepare examples that demonstrate how you took ownership and delivered results.
+- Tech Complexity + Insists on the Highest Standards: Prepare examples that demonstrate how you navigated technical complexity and maintained high standards.
+- Shared Vision and Goals: Prepare examples that demonstrate how you aligned others around a shared vision and common goals.
+- Operational Excellence: Prepare examples that demonstrate how you improved processes, execution, and operational effectiveness.
+
+
+Now I am going to give you an example / a case I wrote. Please extract useful information according to the 4 focus areas above.
+You can assign a score ranging from 1 to 10 of the example according to the relavency to each focus area.
+For instanc, if the example is most relavent to a focus area, you can assing a score of 10. If the example is the least relavent to a focus area, you can assing a score of 1.
+
+Below is the Case 1:
+
+CASE 1: I introduced IBM Storwize V7000 Unified to China
+
+S: Situation
+In 2011, IBM UK wanted to promote the sales of V7KU (an enterprise-class block + file unified storage system) in China. IBM China sent me to UK to study the architecture and transfer all the knowledge back. I was the channel between IBM UK and China market. Many customers are quite interested in V7KU, particularly its Disaster Recovery, There are a few obstacles: 1) Customers IT admins were facing steep learning curve because of its complex architecture 2) Customers have concerns about long distance DR.
+
+T: Task
+1. Build an easy-to-use reputation for V7KU and forster their trust in V7KU, particularly the Disaster Recovery function.
+2. Support team in China didn’t exist yet, I am the only person in Asia who mastered the architecture, I need to delivery training to customers, make my knowledge and experience tangible and reusable.
+
+A: Action
+1. I aligned stakeholders (IBM UK and China), built a private network linking Hursley UK and Shanghai China.
+2. I wrote a software package Active Cloud Test (CLI with fancy UI) that can manage multiple V7KUs across the globe.
+3. ACT automates various configurations, runs tunable stress tests, monitors performance, simulate network and disk failures, triggers Disaster Recovery and verifies correctness of data and stability of the whole network.
+4. I demonstrated PoCs to over 20 customers and shared the source code (with authorization), helping them study and understand the system on their own.
+
+R: Result
+1. I successfully introduced V7KU to China market. In just few months, CMB bank purchased 3 V7KUs and adopted it as their disaster recovery solutions. Three other customers purchased one single V7KU as their file sharing server.
+2. Quite a lot IBM salesperson would like to recommend V7KU to their clients. It kept generating great revenue for both IBM China and IBM UK for years.
+3. I actively maintained Active Cloud Test, I am the channel between UK and China market.
+
+======================
+
+OK, this is case 2, please do the same analysis as above:
+
+CASE 2: I led filesystem + blockchain innovation while winning bids
+
+S: Situation
+In 2016, a few top-tier financial institutions were considering purchase of GPFS (a renowned distributed filesystem). They were also interested in the emerging blockchain technology. They wanted to use GPFS to store data, but use blockchain to provide file operation proof-of-custody, trusted auditing, ledger analysis, etc. They needed proof that both GPFS and blockchain would perform well together under stress.
+
+T: Task
+1. Deliver a PoC showing that blockchain ledger runs reliably on top of GPFS
+2. Explore the possibility that blockchain ledger could be embedded into the filesystem itself
+
+A: Action
+1. I carefully discussed with customers about their expectations. Different customers have different preference. 
+2. For customers who prefer a simpler architecture, I modified and customized the Bitcoin source code to match customer's requirements and stress scenarios.
+3. For customers who are more interest in Hyperledger (IBM was a founding member and a major contributor), I reached out to co-workers in Hyperledger to explore the possibility of integration with GPFS to build private chain.
+
+R: Result
+1. Winning bids for GPFS: customers were impressed by my effort and contribution, they signed contract and purchased GPFS.
+2. Executive visibility: the news reached the Storage CTO Office, I presented the work to the CTO and senior technical leaders. They appreciated the innovation and asked me to get involved more in the future.
+3. Long-term impact: the innovation was published (blog and source code) and led to ongoing collaboration between GPFS and Hyperledger
+
+======================
+
+OK, this is case 3, please do the same analysis as above:
+
+CASE 3: I cleared technical debt to meet customer requirements
+
+S: Situation
+In 2018, GPFS celebrated its 20th birthday. There were a few VIP customers (gov and military) who had privilege to review GPFS source code, but they have concerns about the code coverage, particularly its linux kernel module. These customers wanted to review official report of code coverage and even review test cases. However, both dev and test teams have confidence in the quality, none of them can spare time to offer an official report.
+
+T: Task
+To promote sales of GPFS, I don’t need a PERFECT code coverage report, I need a REASONABLE report.
+Management team and sales team was very supportive, they know this is critical for big bids.  
+
+A: Action
+I have some OS and Linux kernel development experience in the past, I wanted to quantify dev and test team’s confidence and demonstrate that to customers.
+  1. I asked for the permission to access GPFS kernel module source code (highly confidential).
+  2. I set up my own dev environment using gcov and lcov.
+  3. I ran existing test suites to get a baseline.
+  4. I spent a few months, collaborated with dev and test team to add more test cases and gradually improve the code coverage results.
+  5. The total effort cost a few months, finally we reached a point where the code coverage looks good enough, and ready to be reviewed by customers.
+
+R: Result
+This achievement has huge impact on team culture and customers’ purchase decision.
+The technical debt was cleared. Management team appreciated this is a fine example of role model.
+At last, I transferred all to test team, they can carry on and make it even better.
+
+======================
+
+OK, this is case 4, please do the same analysis as above:
+
+CASE 4: I optimized process by bridging the gap & embracing analytics
+
+S: Situation
+Troubleshooting complex distributed storage systems (V7KU, GPFS or persistence storage in containers) is inherently challenging, because critical information can get lost or distorted as it passes between different people and teams.
+When customers encountered errors or warnings, they often became concerned and urgently contacted the support team or raised service tickets, even when the issues were only transient or ephemeral.
+As a result, the support and development teams were overwhelmed by a high volume of incoming tickets. If responses were delayed or communication was inadequate, it could quickly lead to customer frustration and damage the customer experience.
+
+T: Task
+Management team wanted to improve the customer satisfaction and the efficiency of trouble-shooting.
+
+A: Action
+1. I worked closely with members of the support and dev teams to understand
+    a) What logs, metrics, traces, and dumps needed to be collected?
+    b) Where are they located?
+    c) What are the cause-and-effect relationships (using correlation id)?
+2. I designed a Log Analytics solution powered by Elasticsearch. It monitored, collected and consolidated logs from different components across the entire distributed system, bringing them together in a centralized dashboard (Kibana) for easier search, analysis, and troubleshooting.
+3. I made the solution available to BOTH customers and our own dev/test team. I launched a user group, invited customers to join and share experience to make the solution more effective.
+
+R: Result
+Customer who adopted this solution gave us very positive feedback: They have more confidence in what is happening in the cluster, and number of support tickets dropped roughly 30% according to customers.
+
+======================
+
+OK, this is case 5, please do the same analysis as above:
+
+CASE 5: I advise enterprises on AI-ready Location Intelligence
+
+S: Situation
+Since 2025, I work as an independent, vendor-neutral consultant for entrepreneurs, corporate executives and startups in my own social network. Some of my customers usually generate a huge amount of unstructured data every day: images, videos, PDFs for daily status tracking or even on-site evidence. Laws and regulations kept them from using public cloud services, they relied on their private, and out-of-date, IT infrastructure (for instance a single filesystem). They need a better way to manage their data assets.
+
+T: Task
+1. Optimize the way they organize their data assets, streamline the flow, and ensure the quality.
+2. Design a roadmap of introducing new technology without wasting their existing investments
+
+A: Action
+1. A reference architecture: I created "AI-Ready Location Intelligence," built with data lakehouse & data governance.
+2. Built the PoC entirely using open source software: The PoC verified functionality, scalability, security and availability. But customer still have full control and sovereignty over the architecture, and they can  replace any component they preferred.
+3. Worked within their legal and budget limits: I worked closely with executives, their legal team and IT team. I kept their existing systems and compliance rules in place, so they could adopt it step by step.
+
+R: Result
+1. This reference architecture represents the culmination of my technical expertise and practical experience, providing a solid foundation for the customer to move forward.
+2. Executive buy-in: Most of my customers have approved the design and funded the next phase. I delivered training for their employees.
+3. Reduce cost: It helped my customers cut cost dramatically. Otherwise they will need to spend a lot for purchasing expensive commercial software and outsourcing the build of the system.

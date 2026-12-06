@@ -22,7 +22,7 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
 <header>
  <div class="eyebrow">Open source GIS · Data lakehouse · Data governance</div>
  <h1>AI-Ready Location Intelligence — A Unified Lakehouse &amp; Governance Architecture</h1>
- <p class="subtitle">Five layers from top to bottom: interactive, security, business logic, data lakehouse and data governance. The diagram draws only the fifteen connection rules supplied.</p>
+ <p class="subtitle">Five layers from top to bottom: interactive, security, business logic, data lakehouse and data governance. The diagram draws only the sixteen connection rules supplied.</p>
  <div class="toolbar">
   <button id="play" class="active">Ⅱ Pause animation</button>
   <button id="mapToggle" class="active">✓ Map serving</button>
@@ -116,9 +116,12 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
   <path id="e-trino-om" class="edge gov" d="M300 1460 V1595" marker-end="url(#arrGov)"/>
   <path id="e-om-mysql" class="edge gov" d="M250 1665 V1730" marker-end="url(#arrGov)"/>
   <path id="e-om-es" class="edge gov" d="M520 1665 V1730" marker-end="url(#arrGov)"/>
-  <path id="e-img-cv" class="edge ana" d="M1090 1000 H1030 V1040 H952" marker-end="url(#arrAna)"/>
-  <path id="e-vid-cv" class="edge ana" d="M1090 1080 H1030 V1040 H952" marker-end="url(#arrAna)"/>
-  <path id="e-cv-spark" class="edge ana" d="M790 1040 H717 V1160 H310 V1285" marker-end="url(#arrAna)"/>
+  <path id="e-img-cv" class="edge ana" d="M1090 1000 H1030 V1080 H952" marker-end="url(#arrAna)"/>
+  <path id="e-vid-cv" class="edge ana" d="M1090 1080 H952" marker-end="url(#arrAna)"/>
+  <path id="e-img-exif" class="edge ana" d="M1090 1000 H952" marker-end="url(#arrAna)"/>
+  <path id="e-vid-exif" class="edge ana" d="M1090 1080 H1030 V1000 H952" marker-end="url(#arrAna)"/>
+  <path id="e-exif-db" class="edge ana" d="M790 1000 H700 V940 H662" marker-end="url(#arrAna)"/>
+  <path id="e-cv-spark" class="edge ana" d="M790 1080 H717 V1160 H310 V1285" marker-end="url(#arrAna)"/>
   <path id="e-pdf-ocr" class="edge ana" d="M1090 1160 H952" marker-end="url(#arrAna)"/>
   <path id="e-ocr-spark" class="edge ana" d="M790 1160 H310 V1285" marker-end="url(#arrAna)"/>
   <path id="e-office-tika" class="edge ana" d="M1090 1240 H952" marker-end="url(#arrAna)"/>
@@ -151,7 +154,7 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
  <g class="node future" id="n-iceberg"><rect x="360" y="1285" width="170" height="70"/><text class="title" x="445" y="1316" text-anchor="middle">Iceberg</text><text class="sub" x="445" y="1337" text-anchor="middle">table format</text></g>
  <g class="node future" id="n-trino"><rect x="155" y="1390" width="170" height="70"/><text class="title" x="240" y="1421" text-anchor="middle">Trino</text><text class="sub" x="240" y="1442" text-anchor="middle">distributed SQL</text></g>
  <g class="node ana" id="n-o2p"><rect x="790" y="890" width="160" height="60"/><text class="title" x="870" y="916" text-anchor="middle">osm2pgsql</text><text class="sub" x="870" y="937" text-anchor="middle">OSM importer</text></g>
- <g class="node ana" id="n-cv"><rect x="790" y="1010" width="160" height="60"/><text class="title" x="870" y="1036" text-anchor="middle">Computer Vision</text><text class="sub" x="870" y="1057" text-anchor="middle">image and video</text></g>
+ <g class="node ana" id="n-cv"><rect x="790" y="1050" width="160" height="60"/><text class="title" x="870" y="1076" text-anchor="middle">Computer Vision</text><text class="sub" x="870" y="1097" text-anchor="middle">image and video</text></g>
  <g class="node ana" id="n-ocr"><rect x="790" y="1130" width="160" height="60"/><text class="title" x="870" y="1156" text-anchor="middle">OCR</text><text class="sub" x="870" y="1177" text-anchor="middle">text recognition</text></g>
  <g class="node ana" id="n-tika"><rect x="790" y="1210" width="160" height="60"/><text class="title" x="870" y="1236" text-anchor="middle">Apache Tika</text><text class="sub" x="870" y="1257" text-anchor="middle">document parsing</text></g>
  <g class="node source" id="n-osm"><rect x="1090" y="890" width="160" height="60"/><text class="title" x="1170" y="916" text-anchor="middle">OpenStreetMap</text><text class="sub" x="1170" y="937" text-anchor="middle">map data source</text></g>
@@ -168,6 +171,7 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
  <g class="node sec" id="n-ranger"><rect x="1210" y="325" width="130" height="70"/><text class="title" x="1275" y="356" text-anchor="middle">Apache Ranger</text><text class="sub" x="1275" y="377" text-anchor="middle">access control</text></g>
  <g class="node sec" id="n-pki"><rect x="1360" y="325" width="130" height="70"/><text class="title" x="1425" y="356" text-anchor="middle">PKI / CA</text><text class="sub" x="1425" y="377" text-anchor="middle">certificate authority</text></g>
  <g class="node source" id="n-minio"><rect x="1090" y="1370" width="160" height="60"/><text class="title" x="1170" y="1396" text-anchor="middle">MinIO</text><text class="sub" x="1170" y="1417" text-anchor="middle">object storage</text></g>
+ <g class="node ana" id="n-exif"><rect x="790" y="970" width="160" height="60"/><text class="title" x="870" y="996" text-anchor="middle">ExifTool / FFprobe</text><text class="sub" x="870" y="1017" text-anchor="middle">media metadata</text></g>
  <g id="particles"></g>
  </svg>
  </div>
@@ -177,7 +181,7 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
  <article class="card"><h2 style="color:#bcd6f5">Interactive <span class="tag ui">LAYER 1</span></h2><p>WebBrowser, MapLibre, AI Agent, MCP Server, IoT, QGIS, ERP and CRM. People reach the map through the browser; the AI Agent reaches GIS, catalog and SQL tools through the MCP Server; QGIS works on the spatial database; IoT devices originate the live event stream.</p></article>
  <article class="card"><h2 style="color:#ffb3c0">Security <span class="tag" style="color:#ffc2cd;background:#40202a">LAYER 2</span></h2><p>Keycloak, Apache Ranger, NGINX and PKI/CA. NGINX sits between the map services and MapLibre; the rules specify no data flows for Keycloak, Apache Ranger or PKI/CA, so they appear without arrows.</p></article>
  <article class="card"><h2 style="color:var(--op)">Business logic <span class="tag live">LAYER 3</span></h2><p>Martin, Nominatim, Valhalla and GeoServer serve tiles, geocoding, routing and OGC services. Kafka and Fastify carry live events to NGINX and to storage. Airflow brings ERP and CRM data into Spark.</p></article>
- <article class="card"><h2 style="color:var(--ana)">Data lakehouse <span class="tag build">LAYER 4</span></h2><p>Four columns: Analytical engine (Spark, Trino), Structured data (PostgreSQL/PostGIS, Iceberg), Extract &amp; Transform (Computer Vision, OCR, Apache Tika, osm2pgsql) and Filesystem / Object storage (MinIO, Images, Videos, Parquet, Microsoft Office, OpenStreetMap, PDF).</p></article>
+ <article class="card"><h2 style="color:var(--ana)">Data lakehouse <span class="tag build">LAYER 4</span></h2><p>Four columns: Analytical engine (Spark, Trino), Structured data (PostgreSQL/PostGIS, Iceberg), Extract &amp; Transform (ExifTool/FFprobe, Computer Vision, OCR, Apache Tika, osm2pgsql) and Filesystem / Object storage (MinIO, Images, Videos, Parquet, Microsoft Office, OpenStreetMap, PDF).</p></article>
  <article class="card" style="grid-column:1/-1"><h2 style="color:var(--gov)">Data governance <span class="tag gov">LAYER 5</span></h2><p>OpenMetadata collects metadata from PostgreSQL/PostGIS, Trino and Kafka, and feeds MySQL and Elasticsearch. It also serves the MCP Server.</p></article>
 </section>
 
@@ -197,6 +201,7 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
  <li>PDF → OCR → Spark</li>
  <li>Microsoft Office → Apache Tika → Spark</li>
  <li>ERP, CRM → Airflow → Spark</li>
+ <li>Images, Videos → ExifTool/FFprobe → PostgreSQL/PostGIS</li>
 </ol></section>
 <p class="notes">Keycloak, Apache Ranger and PKI/CA have no connections in the rules, so they appear without arrows. Where several sources feed several targets, or several extractors feed Spark, the lines share a rail so the flow stays legible. Lines from the interactive layer to the business logic layer pass through the security layer. Some line crossings remain where flows from different paths meet.</p>
 <footer>Reference Architecture · Open source GIS platform · Self-contained HTML / SVG / CSS / JavaScript · No external libraries</footer>
@@ -204,7 +209,7 @@ main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.5vw,34px) 36px}.frame{b
 <script>
 (()=>{
  const NS="http://www.w3.org/2000/svg",layer=document.getElementById("particles");
- const paths=[["e-osm-nom","map"],["e-osm-val","map"],["e-osm-martin","map"],["e-db-nom","map"],["e-db-val","map"],["e-db-martin","map"],["e-nom-nginx","map"],["e-val-nginx","map"],["e-martin-nginx","map"],["e-nom-mcp","mcp"],["e-val-mcp","mcp"],["e-qgis-db","map"],["e-db-geo","map"],["e-nginx-ml","map"],["e-geo-ml","map"],["e-ml-browser","map"],["e-mcp-agent","mcp"],["e-iot-kafka","op"],["e-kafka-fastify","op"],["e-fastify-db","op"],["e-fastify-nginx","op"],["e-db-spark","ana"],["e-spark-ice","future"],["e-ice-pq","future"],["e-osm-o2p","ana"],["e-o2p-db","ana"],["e-db-om","gov"],["e-minio-kafka","op"],["e-kafka-om","gov"],["e-om-mcp","mcp"],["e-trino-mcp","mcp"],["e-ice-trino","ana"],["e-trino-om","gov"],["e-om-mysql","gov"],["e-om-es","gov"],["e-img-cv","ana"],["e-vid-cv","ana"],["e-cv-spark","ana"],["e-pdf-ocr","ana"],["e-ocr-spark","ana"],["e-office-tika","ana"],["e-erp-airflow","ana"],["e-crm-airflow","ana"],["e-airflow-spark","ana"],["e-tika-spark","ana"]];
+ const paths=[["e-osm-nom","map"],["e-osm-val","map"],["e-osm-martin","map"],["e-db-nom","map"],["e-db-val","map"],["e-db-martin","map"],["e-nom-nginx","map"],["e-val-nginx","map"],["e-martin-nginx","map"],["e-nom-mcp","mcp"],["e-val-mcp","mcp"],["e-qgis-db","map"],["e-db-geo","map"],["e-nginx-ml","map"],["e-geo-ml","map"],["e-ml-browser","map"],["e-mcp-agent","mcp"],["e-iot-kafka","op"],["e-kafka-fastify","op"],["e-fastify-db","op"],["e-fastify-nginx","op"],["e-db-spark","ana"],["e-spark-ice","future"],["e-ice-pq","future"],["e-osm-o2p","ana"],["e-o2p-db","ana"],["e-db-om","gov"],["e-minio-kafka","op"],["e-kafka-om","gov"],["e-om-mcp","mcp"],["e-trino-mcp","mcp"],["e-ice-trino","ana"],["e-trino-om","gov"],["e-om-mysql","gov"],["e-om-es","gov"],["e-img-cv","ana"],["e-vid-cv","ana"],["e-img-exif","ana"],["e-vid-exif","ana"],["e-exif-db","ana"],["e-cv-spark","ana"],["e-pdf-ocr","ana"],["e-ocr-spark","ana"],["e-office-tika","ana"],["e-erp-airflow","ana"],["e-crm-airflow","ana"],["e-airflow-spark","ana"],["e-tika-spark","ana"]];
  const group={map:"map",op:"op",mcp:"mcp",ana:"ana",future:"ana",gov:"gov"};
  const state={map:true,op:true,mcp:true,ana:true,gov:true},items=[];
  paths.forEach(([id,type])=>{const p=document.getElementById(id),len=p.getTotalLength(),n=Math.max(1,Math.round(len/260));for(let i=0;i<n;i++){const c=document.createElementNS(NS,"circle");c.setAttribute("r","4");c.setAttribute("class","particle "+type);layer.appendChild(c);items.push({el:c,path:p,len,type,g:group[type],offset:i/n});}});
